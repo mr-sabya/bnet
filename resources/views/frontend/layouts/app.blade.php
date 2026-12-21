@@ -2,19 +2,23 @@
 <html class="no-js" lang="en">
 
 <head>
+    @php
+    $setting = \App\Models\Setting::where('id', 1)->first();
+    @endphp
+
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
 
     @if(Route::is('home'))
-    <title>Netfix - Broadband & Internet Company in Khulna</title>
+    <title>{{ $setting->site_title }} - {{ $setting->tagline }}</title>
     @else
-    <title>@yield('title') | Netfix - Broadband & Internet Company in Khulna</title>
+    <title>@yield('title') | {{ $setting->site_title }} - {{ $setting->tagline }}</title>
     @endif
 
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/frontend/imgs/favicon.png') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ getFileUrl($setting->favicon) }}">
     <!-- Place favicon.ico in the root directory -->
 
     <!-- CSS here -->
@@ -84,6 +88,19 @@
     <script data-navigate-once="true" src="{{ asset('assets/frontend/js/slick.min.js') }}"></script>
     <script data-navigate-once="true" src="{{ asset('assets/frontend/js/wow.min.js') }}"></script>
     <script data-navigate-once="true" src="{{ asset('assets/frontend/js/main.js') }}"></script>
+
+    <script>
+        // Fail-safe: never leave the splash screen stuck if a later script errors out
+        (function () {
+            function hidePreloader() {
+                var el = document.getElementById('preloader');
+                if (el) el.style.display = 'none';
+            }
+            window.addEventListener('load', function () { setTimeout(hidePreloader, 500); });
+            document.addEventListener('livewire:navigated', function () { setTimeout(hidePreloader, 500); });
+            setTimeout(hidePreloader, 4000);
+        })();
+    </script>
 
     @yield('scripts')
     @livewireScripts

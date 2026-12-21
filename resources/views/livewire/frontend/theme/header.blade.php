@@ -21,7 +21,7 @@
                             <div class="header-action d-none d-md-block">
                                 <ul>
                                     <!-- mini cart -->
-                                    <livewire:frontend.theme.mini-cart />
+                                    <!--<livewire:frontend.theme.mini-cart />-->
                                     <!-- mini cart end -->
                                     <li class="header-btn"><a href="{{ route('quote') }}" wire:navigate class="btn transparent-btn">Get a Quote</a></li>
                                 </ul>

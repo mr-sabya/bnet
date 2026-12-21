@@ -76,7 +76,7 @@
                 </div>
                 <div class="col-md-8">
                     <div class="copyright-text text-center text-md-end">
-                        <p>Copyrighted by <a href="https://themeforest.net/user/bdevs/portfolio" target="_blank">@Bdevs</a> - All Right Reserved</p>
+                        <p> All Copyright Reserved | Developed by <a href="https://www.facebook.com/sabya.info/" target="_blank">Sabya Roy</a></p>
                     </div>
                 </div>
             </div>

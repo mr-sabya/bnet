@@ -2,10 +2,12 @@
     <li class="{{ Route::is('home') ? 'active' : '' }}"><a href="{{ route('home') }}" wire:navigate>Home</a></li>
 
     <li class="{{ Route::is('about') ? 'active' : '' }}"><a href="{{ route('about') }}" wire:navigate>About</a></li>
+    
+    <li class="{{ Route::is('payment') ? 'active' : '' }}"><a href="{{ route('payment') }}" wire:navigate>Bkash Payment</a></li>
 
     <!-- <li class="{{ Route::is('service') ? 'active' : '' }}"><a href="{{ route('service') }}" wire:navigate>Services</a></li> -->
 
-    <li class="{{ Route::is('post.index') ? 'active' : '' }}"><a href="{{ route('post.index') }}" wire:navigate>News</a></li>
+    <!--<li class="{{ Route::is('post.index') ? 'active' : '' }}"><a href="{{ route('post.index') }}" wire:navigate>News</a></li>-->
 
     <li class="menu-item-has-children"><a href="#">FTP Server</a>
         <ul class="sub-menu">
@@ -15,7 +17,7 @@
         </ul>
     </li>
 
-    <li class="menu-item-has-children"><a href="#">Live Tv</a>
+    <li class="menu-item-has-children"><a href="#">Movie Links</a>
         <ul class="sub-menu">
             @foreach($livetvs as $livetv)
             <li><a href="{{ $livetv->link }}" target="_blank">{{ $livetv->title}}</a></li>

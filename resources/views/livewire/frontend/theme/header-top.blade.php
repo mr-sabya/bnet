@@ -19,7 +19,7 @@
                     <ul>
                         <li class="header-user-info">
                             <i class="flaticon-businessman"></i>
-                            <a href="signup.html">Login / Register</a>
+                            <a href="#">Login / Register</a>
                         </li>
                         <li class="header-social">
                             <a href="{{ $setting->facebook }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
