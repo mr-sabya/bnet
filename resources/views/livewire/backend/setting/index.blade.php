@@ -108,6 +108,17 @@
 
 
                     <div class="mb-3">
+                        <label for="bkash_number" class="form-label">bKash Personal Number (Bkash payment page)</label>
+                        <input type="text" id="bkash_number" class="form-control" wire:model="bkash_number" placeholder="01XXXXXXXXX">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="map_embed" class="form-label">Google Map Embed (Contact page)</label>
+                        <textarea id="map_embed" class="form-control" rows="3" wire:model="map_embed" placeholder='Paste the Google Maps "Embed a map" iframe code or its src URL'></textarea>
+                        <small class="text-muted">Leave empty to hide the map.</small>
+                    </div>
+
+                    <div class="mb-3">
                         <label for="email" class="form-label">Email</label>
                         <input type="email" id="email" class="form-control" wire:model.live="email">
                         @if($email == '')

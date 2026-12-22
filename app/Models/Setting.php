@@ -21,6 +21,8 @@ class Setting extends Model
         'white_logo',
         'favicon',
         'address',
+        'map_embed',
+        'bkash_number',
         'email',
         'phone',
         'opening_time',

@@ -19,6 +19,7 @@ Route::get('bkash-payment', [\App\Http\Controllers\Frontend\BkashController::cla
 Route::get('service', [\App\Http\Controllers\Frontend\ServiceController::class, 'index'])->name('service');
 Route::get('service/{slug}', [\App\Http\Controllers\Frontend\ServiceController::class, 'show'])->name('service.show');
 Route::get('news', [\App\Http\Controllers\Frontend\PostController::class, 'index'])->name('post.index');
+Route::get('news/{slug}', [\App\Http\Controllers\Frontend\PostController::class, 'show'])->name('post.show');
 Route::get('contact', [\App\Http\Controllers\Frontend\ContactController::class, 'index'])->name('contact');
 Route::get('get-a-quote', [\App\Http\Controllers\Frontend\QuoteController::class, 'index'])->name('quote');
 

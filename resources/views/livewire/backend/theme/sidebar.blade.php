@@ -96,6 +96,25 @@
             </a>
         </li>
 
+        <li class="nav-menu-item {{ Route::is('admin.post.*') ? 'router-link-active' : '' }}">
+            <a href="{{ route('admin.post.index') }}" wire:navigate>
+                <i class="feather icon-file-text"></i>
+                <span class="nav-menu-item-title">News / Posts</span>
+            </a>
+        </li>
+        <li class="nav-menu-item {{ Route::is('admin.faq.*') ? 'router-link-active' : '' }}">
+            <a href="{{ route('admin.faq.index') }}" wire:navigate>
+                <i class="feather icon-help-circle"></i>
+                <span class="nav-menu-item-title">FAQ</span>
+            </a>
+        </li>
+        <li class="nav-menu-item {{ Route::is('admin.brand.*') ? 'router-link-active' : '' }}">
+            <a href="{{ route('admin.brand.index') }}" wire:navigate>
+                <i class="feather icon-award"></i>
+                <span class="nav-menu-item-title">Brands</span>
+            </a>
+        </li>
+
         <li class="nav-submenu {{ Route::is('admin.home.*') ? 'open' : '' }}">
             <a class="nav-submenu-title">
                 <i class="feather icon-package"></i>

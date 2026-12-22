@@ -13,6 +13,7 @@ class Menu extends Component
         return view('livewire.frontend.theme.menu',[
             'servers' => FtpServer::orderBy('id', 'ASC')->get(),
             'livetvs' => LiveTv::orderBy('id', 'ASC')->get(),
+            'hasPosts' => \App\Models\Post::published()->exists(),
         ]);
     }
 }

@@ -14,7 +14,7 @@ class Index extends Component
 {
     use WithFileUploads, WithPagination, WithoutUrlPagination;
     public $page = "Setting", $setting;
-    public $site_title, $tagline, $logo, $white_logo, $favicon, $address, $email, $phone, $opening_time, $facebook, $twitter, $instagram, $linkedin;
+    public $site_title, $tagline, $logo, $white_logo, $favicon, $address, $map_embed, $bkash_number, $email, $phone, $opening_time, $facebook, $twitter, $instagram, $linkedin;
     public $fieldName, $selectId, $logoSelectID, $whitelogoSelectID, $faviconSelectID, $showModal = false;
 
     /**
@@ -86,6 +86,8 @@ class Index extends Component
         $this->site_title = $setting->site_title;
         $this->tagline = $setting->tagline;
         $this->address = $setting->address;
+        $this->map_embed = $setting->map_embed;
+        $this->bkash_number = $setting->bkash_number;
         $this->email = $setting->email;
         $this->phone = $setting->phone;
         $this->opening_time = $setting->opening_time;
@@ -124,6 +126,8 @@ class Index extends Component
             'white_logo' => $white_logo_name,
             'favicon' => $favicon_name,
             'address' => $this->address,
+            'map_embed' => $this->map_embed ?: null,
+            'bkash_number' => $this->bkash_number ?: null,
             'email' => $this->email,
             'phone' => $this->phone,
             'opening_time' => $this->opening_time,

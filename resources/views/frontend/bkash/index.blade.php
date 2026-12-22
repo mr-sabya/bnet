@@ -73,7 +73,10 @@
                     </ul>
                     <p class="mb-4">এরপর, বিকাশ থেকে একটি নিশ্চিতকরণ মেসেজ পাবেন।</p>
                     
-                    <h3>বিকাশ পারসোনাল নম্বর : 01970003653</h3>
+                    @php $bkashNumber = \App\Models\Setting::where('id', 1)->value('bkash_number'); @endphp
+                    @if($bkashNumber)
+                    <h3>বিকাশ পারসোনাল নম্বর : {{ $bkashNumber }}</h3>
+                    @endif
                     
                 </div>
             </div>

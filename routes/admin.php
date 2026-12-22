@@ -14,6 +14,10 @@ Route::name('admin.')->group(function () {
         Route::get('ftp-server', [\App\Http\Controllers\Backend\FtpController::class, 'index'])->name('ftp.index');
         Route::get('live-tv', [\App\Http\Controllers\Backend\LiveTvController::class, 'index'])->name('livetv.index');
         Route::get('quote', [\App\Http\Controllers\Backend\QuoteController::class, 'index'])->name('quote.index');
+        Route::get('profile', [\App\Http\Controllers\Backend\ProfileController::class, 'index'])->name('profile.index');
+        Route::get('faq', [\App\Http\Controllers\Backend\FaqController::class, 'index'])->name('faq.index');
+        Route::get('brand', [\App\Http\Controllers\Backend\BrandController::class, 'index'])->name('brand.index');
+        Route::get('post', [\App\Http\Controllers\Backend\PostController::class, 'index'])->name('post.index');
         Route::get('package', [\App\Http\Controllers\Backend\PackageController::class, 'index'])->name('package.index');
 
 

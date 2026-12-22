@@ -40,16 +40,16 @@
 - [~] **ভাঙা লিংক ঠিক করা** — Banner/CTA/Video/About/Footer/Services-এর থিম-লিংক ঠিক; footer-এর ফালতু shop-categories বদলে সার্ভিস লিংক। বাকি: Blog সেকশনের `blog*.html` (Blog মডিউলের সাথে, P2)
 
 ### P2 — গুরুত্বপূর্ণ
-- [ ] **FAQ** — `faqs` টেবিল ও মডেল আছে, কিন্তু Admin CRUD নেই, ফ্রন্টএন্ডে `faq.blade.php` পুরো হার্ডকোড
-- [ ] **Blog / News** — মডেল, মাইগ্রেশন, Admin CRUD কিছুই নেই; `/news` পেজ ও হোমের Blog সেকশন হার্ডকোড (মেনুতে কমেন্ট-আউট)। হয় বানাও, নয় সরিয়ে দাও
-- [ ] **Brands / Partners সেকশন** — হার্ডকোড লোগো; Admin থেকে ম্যানেজ করার ব্যবস্থা
-- [ ] **Skills** (`skills` টেবিল + seeder আছে) — About পেজে ব্যবহার/Admin এডিট আছে কিনা যাচাই
-- [ ] **About List** এডিটর (মডেল আছে) — Admin-এ আছে কিনা যাচাই
-- [ ] **Contact পেজের Map** — হার্ডকোড iframe → Setting থেকে map link/embed
+- [x] **FAQ** — Admin CRUD (`/admin/faq`), ফ্রন্টএন্ড ডাইনামিক (না থাকলে সেকশন লুকায়), ৫টি ডিফল্ট প্রশ্ন seed
+- [x] **Blog / News** — `posts` টেবিল, Admin CRUD (`/admin/post`, ছবি+রিচ-টেক্সট+draft/schedule), `/news` ও `/news/{slug}`, হোমে সর্বশেষ ৩টি; পোস্ট না থাকলে হোম সেকশন ও মেনু লুকায়
+- [x] **Brands / Partners** — Admin CRUD (`/admin/brand`), ফ্রন্টএন্ড ডাইনামিক (না থাকলে লুকায়)। ⚠️ এখন থিমের ডেমো লোগো আর দেখায় না — Admin থেকে নিজের পার্টনার লোগো যোগ করতে হবে
+- [x] **Skills** — টেবিল, মডেল ও seeder বাদ দেওয়া হয়েছে (About-এর `skill_section_*` ফিল্ড আলাদা, যেমন আছে তেমন)
+- [ ] **About List** — ফ্রন্টএন্ডে ব্যবহার হয় (About টেক্সটে), কিন্তু Admin এডিটর নেই; About টেক্সটে থিমের ফালতু লাইন ("Gauge your students’ skill level…") হার্ডকোড আছে — Admin থেকে এডিটযোগ্য করা
+- [x] **Contact পেজের Map** — Site Setting-এ Google Map embed ফিল্ড (iframe বা URL; শুধু google.com/maps/embed গ্রহণ করে), খালি থাকলে লুকায়
 - [ ] **Quote Modal** — হার্ডকোড কনটেন্ট কিনা দেখা; Admin থেকে on/off ও টেক্সট
 - [ ] **Coverage area** — District/City টেবিল আছে কিন্তু ফ্রন্টএন্ডে কভারেজ চেক / Quote ফর্মে district-city সিলেক্ট নেই
-- [ ] **Admin: পাসওয়ার্ড/প্রোফাইল পরিবর্তন**, ইউজার/রোল ম্যানেজমেন্ট (এখন শুধু লগইন)
-- [ ] **Bkash পেজ** — পেমেন্ট নম্বর/নির্দেশনা Setting থেকে এডিটযোগ্য করা (এখন ভিউতে হার্ডকোড হলে)
+- [x] **Admin: প্রোফাইল ও পাসওয়ার্ড পরিবর্তন** (`/admin/profile`); হেডারে আসল নাম/ইমেইল। ইউজার/রোল ম্যানেজমেন্ট বাকি (সম্ভবত দরকার নেই)
+- [x] **Bkash পেজ** — পারসোনাল নম্বর Site Setting থেকে এডিটযোগ্য (আগের নম্বর রেখে migrate করা হয়েছে)
 
 ### P3 — মান ও নিরাপত্তা
 - [ ] **ভ্যালিডেশন ও বাংলাদেশি ফোন ফরম্যাট** চেক (Quote `phone` শুধু `required`), spam/rate-limit (honeypot বা throttle)

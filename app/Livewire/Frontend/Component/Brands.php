@@ -14,6 +14,8 @@ class Brands extends Component
     }
     public function render()
     {
-        return view('livewire.frontend.component.brands');
+        return view('livewire.frontend.component.brands', [
+            'brands' => \App\Models\Brand::orderBy('id', 'ASC')->get(),
+        ]);
     }
 }

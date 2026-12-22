@@ -12,4 +12,11 @@ class PostController extends Controller
     {
         return view('frontend.post.index');
     }
+
+    public function show(string $slug)
+    {
+        $post = \App\Models\Post::published()->where('slug', $slug)->firstOrFail();
+
+        return view('frontend.post.show', compact('post'));
+    }
 }

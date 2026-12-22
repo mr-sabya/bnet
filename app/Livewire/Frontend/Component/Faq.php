@@ -2,12 +2,15 @@
 
 namespace App\Livewire\Frontend\Component;
 
+use App\Models\Faq as FaqModel;
 use Livewire\Component;
 
 class Faq extends Component
 {
     public function render()
     {
-        return view('livewire.frontend.component.faq');
+        return view('livewire.frontend.component.faq', [
+            'faqs' => FaqModel::orderBy('id', 'ASC')->get(),
+        ]);
     }
 }

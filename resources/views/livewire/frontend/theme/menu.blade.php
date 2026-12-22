@@ -7,7 +7,9 @@
 
     <!-- <li class="{{ Route::is('service') ? 'active' : '' }}"><a href="{{ route('service') }}" wire:navigate>Services</a></li> -->
 
-    <!--<li class="{{ Route::is('post.index') ? 'active' : '' }}"><a href="{{ route('post.index') }}" wire:navigate>News</a></li>-->
+    @if($hasPosts)
+    <li class="{{ Route::is('post.*') ? 'active' : '' }}"><a href="{{ route('post.index') }}" wire:navigate>News</a></li>
+    @endif
 
     <li class="menu-item-has-children"><a href="#">FTP Server</a>
         <ul class="sub-menu">

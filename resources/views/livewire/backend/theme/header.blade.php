@@ -109,7 +109,7 @@
                         <div class="avatar avatar-circle avatar-image" style="width: 35px; height: 35px; line-height: 35px;">
                             <img src="{{ url('assets/backend/images/avatars/thumb-1.jpg') }}" alt="">
                         </div>
-                        <span class="fw-bold mx-1">Julio Baker</span>
+                        <span class="fw-bold mx-1">{{ auth()->user()->name }}</span>
                         <i class="feather icon-chevron-down"></i>
                     </div>
                     <div class="dropdown-menu dropdown-menu-end">
@@ -119,12 +119,12 @@
                                     <img src="{{ url('assets/backend/images/avatars/thumb-1.jpg') }}" alt="">
                                 </div>
                                 <div class="d-flex flex-column ms-1">
-                                    <span class="fw-bold text-dark">Julio Baker</span>
-                                    <span class="font-size-sm">Julio@themenate.com</span>
+                                    <span class="fw-bold text-dark">{{ auth()->user()->name }}</span>
+                                    <span class="font-size-sm">{{ auth()->user()->email }}</span>
                                 </div>
                             </div>
                         </div>
-                        <a href="javascript:void(0)" class="dropdown-item">
+                        <a href="{{ route('admin.profile.index') }}" wire:navigate class="dropdown-item">
                             <div class="d-flex align-items-center">
                                 <i class="font-size-lg me-2 feather icon-user"></i>
                                 <span>Profile</span>
