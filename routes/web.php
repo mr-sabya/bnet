@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [\App\Http\Controllers\Frontend\HomeController::class, 'index'])->name('home');
+Route::get('sitemap.xml', [\App\Http\Controllers\Frontend\SitemapController::class, 'index'])->name('sitemap');
+Route::get('robots.txt', [\App\Http\Controllers\Frontend\SitemapController::class, 'robots']);
 Route::get('about', [\App\Http\Controllers\Frontend\AboutController::class, 'index'])->name('about');
 Route::get('bkash-payment', [\App\Http\Controllers\Frontend\BkashController::class, 'index'])->name('payment');
 Route::get('service', [\App\Http\Controllers\Frontend\ServiceController::class, 'index'])->name('service');

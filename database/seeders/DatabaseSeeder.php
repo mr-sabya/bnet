@@ -20,6 +20,9 @@ class DatabaseSeeder extends Seeder
         // ]);
 
         $this->call([
+            LocationSeeder::class,
+            AdminUserSeeder::class,
+            PackageSeeder::class,
             SettingSeeder::class,
             HomePageSeeder::class,
             AboutPageSeeder::class,

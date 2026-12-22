@@ -3,7 +3,7 @@
 
 <head>
     @php
-    $setting = \App\Models\Setting::where('id', 1)->first();
+    $setting = \App\Models\Setting::current();
     @endphp
 
     <meta charset="utf-8">
@@ -15,7 +15,22 @@
     <title>@yield('title') | {{ $setting->site_title }} - {{ $setting->tagline }}</title>
     @endif
 
-    <meta name="description" content="">
+    @php
+        $metaTitle = Route::is('home') ? ($setting->site_title . ' - ' . $setting->tagline) : (trim($__env->yieldContent('title')) . ' | ' . $setting->site_title);
+        $metaDesc = trim($__env->yieldContent('meta_description')) ?: ($setting->site_title . ' - ' . $setting->tagline . '. ' . \Illuminate\Support\Str::limit(strip_tags($setting->address), 80));
+        $metaImage = trim($__env->yieldContent('meta_image')) ?: ($setting->logo ? getFileUrl($setting->logo) : null);
+    @endphp
+    <meta name="description" content="{{ $metaDesc }}">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ $setting->site_title }}">
+    <meta property="og:title" content="{{ $metaTitle }}">
+    <meta property="og:description" content="{{ $metaDesc }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    @if($metaImage)
+    <meta property="og:image" content="{{ url($metaImage) }}">
+    @endif
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="shortcut icon" type="image/x-icon" href="{{ getFileUrl($setting->favicon) }}">

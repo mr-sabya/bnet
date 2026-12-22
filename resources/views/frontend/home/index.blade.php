@@ -44,7 +44,7 @@
 
 
 
-@if(Session::get('showmodal') != 'dontshow' && \App\Models\Setting::where('id', 1)->value('show_quote_modal'))
+@if(Session::get('showmodal') != 'dontshow' && \App\Models\Setting::current()?->show_quote_modal)
 <!-- quote-modal -->
 <livewire:frontend.component.quote-modal />
 <!-- quote-modal end -->

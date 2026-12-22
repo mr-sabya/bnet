@@ -21,7 +21,7 @@ class Logo extends Component
     public function render()
     {
         return view('livewire.frontend.theme.logo',[
-            'setting' => Setting::where('id', 1)->first(),
+            'setting' => Setting::current(),
         ]);
     }
 }

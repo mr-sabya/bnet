@@ -9,6 +9,7 @@ use Livewire\Component;
 class QuoteForm extends Component
 {
     public $name, $phone, $email, $package_id, $address, $district_id, $city_id;
+    public $website = ''; // honeypot: real visitors never see or fill this
 
 
     public function resetFields()
@@ -40,7 +41,7 @@ class QuoteForm extends Component
     protected function notifyAdmin(Quote $quote): void
     {
         try {
-            $to = \App\Models\Setting::where('id', 1)->value('email');
+            $to = \App\Models\Setting::current()?->email;
             if (!$to) {
                 return;
             }
@@ -61,10 +62,23 @@ class QuoteForm extends Component
 
     public function store()
     {
-        // dd($this->email);
+        // bots fill the hidden field: pretend success, store nothing
+        if (filled($this->website)) {
+            $this->resetFields();
+            session()->flash('success', 'Thank you for your request. We will contact you soon!!');
+            return;
+        }
+
+        $throttleKey = 'quote-request:' . request()->ip();
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $this->addError('phone', 'Too many requests. Please try again later or call us.');
+            return;
+        }
+
+        $this->phone = preg_replace('/[\s\-]/', '', (string) $this->phone);
         $this->validate([
             'name' => ['required', 'string', 'max:255'],
-            'phone' => ['required'],
+            'phone' => ['required', 'regex:/^(?:\+?88)?01[3-9]\d{8}$/'],
             'email' => ['nullable', 'string', 'email', 'max:255'],
             'package_id' => ['required'],
             'address' => ['required', 'string', 'max:255'],
@@ -72,10 +86,13 @@ class QuoteForm extends Component
             'city_id' => ['nullable', \Illuminate\Validation\Rule::exists('cities', 'id')->where('district_id', $this->district_id)],
         ], [
             'package_id.required' => 'Please select a package',
+            'phone.regex' => 'Please enter a valid Bangladeshi mobile number (e.g. 01XXXXXXXXX).',
         ]);
 
         try {
 
+
+            \Illuminate\Support\Facades\RateLimiter::hit($throttleKey, 3600);
 
             $quote = Quote::create([
                 'name' => $this->name,

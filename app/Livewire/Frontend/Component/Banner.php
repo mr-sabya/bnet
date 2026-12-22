@@ -12,7 +12,7 @@ class Banner extends Component
     {
         return view('livewire.frontend.component.banner',[
             'home' => HomePage::where('id', 1)->first(),
-            'setting' => Setting::where('id', 1)->first(),
+            'setting' => Setting::current(),
         ]);
     }
 }

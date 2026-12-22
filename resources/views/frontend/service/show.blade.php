@@ -1,6 +1,10 @@
 @extends('frontend.layouts.app')
 
 @section('title', $service->name)
+@section('meta_description', \Illuminate\Support\Str::limit($service->text, 160))
+@if($service->image)
+@section('meta_image', getFileUrl($service->image))
+@endif
 
 @section('content')
 <livewire:frontend.component.breadcrumb :title="$service->name" />

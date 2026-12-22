@@ -1,6 +1,10 @@
 @extends('frontend.layouts.app')
 
 @section('title', $post->title)
+@section('meta_description', $post->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($post->body), 160))
+@if($post->image)
+@section('meta_image', getFileUrl($post->image))
+@endif
 
 @section('content')
 <livewire:frontend.component.breadcrumb :title="$post->title" />

@@ -10,7 +10,7 @@ class HeaderTop extends Component
     public function render()
     {
         return view('livewire.frontend.theme.header-top',[
-            'setting' => Setting::where('id', 1)->first(),
+            'setting' => Setting::current(),
         ]);
     }
 }

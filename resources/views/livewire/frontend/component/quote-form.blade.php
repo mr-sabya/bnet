@@ -7,6 +7,9 @@
     </div>
     @endif
     <form wire:submit.prevent="store" class="contact-form mt-3">
+        <div style="position:absolute;left:-9999px;" aria-hidden="true">
+            <label>Leave this empty <input type="text" tabindex="-1" autocomplete="off" wire:model="website"></label>
+        </div>
         <div class="row">
             <div class="col-md-6">
                 <div class="form-grp">
@@ -19,7 +22,7 @@
             </div>
             <div class="col-md-6">
                 <div class="form-grp">
-                    <input type="number" id="phone" autocomplete="off" wire:model.live="phone">
+                    <input type="tel" id="phone" inputmode="tel" autocomplete="tel" wire:model.live="phone">
                     <label for="phone">Phone*</label>
                     @if($phone == '')
                     @error('phone') <small class="text-danger">{{ $message }}</small> @enderror

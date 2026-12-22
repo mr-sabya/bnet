@@ -54,16 +54,16 @@
 - [ ] **থিমের বাকি ডেমো টেক্সট** — DB কনটেন্টে এখনো "Netfix", "T-Mobile" আছে (Admin → Home Page সেকশন থেকে বদলাও; `HomePageSeeder`/`SettingSeeder`/`AboutPageSeeder`-ও আপডেট করা দরকার); `special-offer` ভিউতে হার্ডকোড "For Students"
 
 ### P3 — মান ও নিরাপত্তা
-- [ ] **ভ্যালিডেশন ও বাংলাদেশি ফোন ফরম্যাট** চেক (Quote `phone` শুধু `required`), spam/rate-limit (honeypot বা throttle)
-- [ ] **Delete কনফার্মেশন + soft delete** সব CRUD-এ
-- [ ] **Pagination / search / filter** Admin লিস্টে
-- [ ] **SEO** — `<meta description` খালি; per-page title/description/OG image, sitemap.xml, robots.txt
-- [ ] **Performance** — `Setting::first()` প্রতি রিকোয়েস্টে বহুবার কুয়েরি (layout + প্রতিটি কম্পোনেন্ট) → cache / shared view data; ছবি অপটিমাইজ (WebP, lazy load); অব্যবহৃত CSS/JS (থিমের slick, flipster, jquery-ui ইত্যাদি) বাদ
-- [ ] **Vite/asset বিল্ড** — এখন পুরনো `public/assets` সরাসরি; ফাইল মিনিফাই/ভার্সনিং
-- [ ] **টেস্ট** — শুধু ExampleTest আছে; Quote ফর্ম, Admin auth, CRUD-এর Feature test
-- [ ] **Seeder** — Package/Service/Faq/District/Admin user-এর seeder (নতুন সেটআপে ডেমো ডাটা) + `.env.example` আপডেট
-- [ ] **প্রোডাকশন** — `APP_DEBUG=false`, ব্যাকআপ, error pages (404/500 ডিজাইন), HTTPS
-- [ ] **README** বদলানো (এখন Laravel ডিফল্ট) — সেটআপ ও admin লগইন নির্দেশনা
+- [x] **ভ্যালিডেশন ও spam** — BD মোবাইল regex (+88/স্পেস/হাইফেন সহ), honeypot, IP প্রতি ৫ রিকোয়েস্ট/ঘণ্টা throttle
+- [~] **Delete কনফার্মেশন** — সব নতুন/পুরনো CRUD-এ কনফার্ম মডাল আছে; soft delete করা হয়নি (দরকার হলে বলো — Quote-এ সবচেয়ে কাজের)
+- [x] **Pagination / search / filter** — Admin লিস্টে আছে (Quote-এ স্ট্যাটাস ফিল্টারসহ)
+- [x] **SEO** — meta description, canonical, Open Graph, per-page override, ডাইনামিক `/sitemap.xml` ও `/robots.txt` (`/admin` disallow)
+- [x] **Performance (Setting)** — `Setting::current()` ক্যাশ (সেভ করলে ক্লিয়ার), ১৩+ কুয়েরি → ১টি। বাকি: ছবি WebP/lazy-load ও অব্যবহৃত থিম CSS/JS বাদ দেওয়া (ডিজাইন কাজের সাথে D1/D4-এ)
+- [ ] **Vite/asset বিল্ড** — ডিজাইন রিফ্যাক্টরের সময় (D1) করাই ভালো, এখন করলে ডাবল কাজ
+- [x] **টেস্ট** — ২০টি Feature test (Quote ফর্ম, Admin access/CRUD/পাসওয়ার্ড, ফ্রন্টএন্ড পেজ, sitemap, ক্যাশ); in-memory SQLite, MySQL ডাটা ছোঁয় না
+- [x] **Seeder** — Location, AdminUser (`ADMIN_EMAIL/ADMIN_PASSWORD` থেকে, ডিফল্ট পাসওয়ার্ড নেই), Package (ডেমো, শুধু খালি থাকলে), FAQ; `.env.example` আপডেট
+- [~] **প্রোডাকশন** — README-তে চেকলিস্ট আছে। তোমার `.env`-এ এখনো `APP_DEBUG=true` ও `MAIL_HOST=mailpit` — লাইভে বদলাতে হবে। 404/500 ডিজাইন → D3
+- [x] **README** — সেটআপ, admin মেনু, প্রোডাকশন চেকলিস্ট, টেস্ট
 
 ---
 

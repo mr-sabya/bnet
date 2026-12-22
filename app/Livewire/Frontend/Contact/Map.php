@@ -9,7 +9,7 @@ class Map extends Component
 {
     public function render()
     {
-        $raw = Setting::where('id', 1)->value('map_embed');
+        $raw = Setting::current()?->map_embed;
         $embed = null;
 
         // Accept either a full <iframe> snippet or a plain Google Maps embed URL; render only a sanitized iframe.

@@ -10,7 +10,7 @@ class Form extends Component
     public function render()
     {
         return view('livewire.frontend.contact.form', [
-            'setting' => Setting::where('id', 1)->first(),
+            'setting' => Setting::current(),
         ]);
     }
 }

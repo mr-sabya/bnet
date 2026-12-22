@@ -12,7 +12,7 @@ class CtaArea extends Component
     {
         return view('livewire.frontend.component.cta-area', [
             'home' => HomePage::where('id', 1)->first(),
-            'setting' => Setting::where('id', 1)->first(),
+            'setting' => Setting::current(),
         ]);
     }
 }
