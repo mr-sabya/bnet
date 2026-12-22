@@ -34,7 +34,7 @@ class Index extends Component
 
     public function view($id)
     {
-        $this->quote = Quote::with('package')->findOrFail($id);
+        $this->quote = Quote::with(['package', 'district', 'city'])->findOrFail($id);
         $this->quoteId = $this->quote->id;
         $this->status = $this->quote->status;
         $this->note = $this->quote->note;
@@ -91,7 +91,7 @@ class Index extends Component
         $sortBy = in_array($this->shortby, $allowedSort) ? $this->shortby : 'id';
         $dir = strtoupper($this->short) === 'ASC' ? 'ASC' : 'DESC';
 
-        $quotes = Quote::with('package')
+        $quotes = Quote::with(['package', 'district', 'city'])
             ->when($this->statusFilter, fn($q) => $q->where('status', $this->statusFilter))
             ->when($this->search, fn($q) => $q->where(function ($q) {
                 $q->where('name', 'like', "%{$this->search}%")

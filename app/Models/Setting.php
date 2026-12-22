@@ -14,6 +14,8 @@ class Setting extends Model
      *
      * @var array<int, string>
      */
+    protected $casts = ['show_quote_modal' => 'boolean'];
+
     protected $fillable = [
         'site_title',
         'tagline',
@@ -22,6 +24,7 @@ class Setting extends Model
         'favicon',
         'address',
         'map_embed',
+        'show_quote_modal',
         'bkash_number',
         'email',
         'phone',

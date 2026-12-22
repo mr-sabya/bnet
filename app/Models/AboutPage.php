@@ -32,6 +32,6 @@ class AboutPage extends Model
         'skill_section_heading',
         'skill_section_text',
         'skill_section_image',
-        'skill_section_vide',
+        'skill_section_video',
     ];
 }

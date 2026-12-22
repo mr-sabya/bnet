@@ -19,7 +19,7 @@ class AboutPageSeeder extends Seeder
         if (!$check) {
             AboutPage::create([
                 'about_title' => 'We Provide Best Internet Connection World Wide',
-                'about_text' => "Yes! You'll be able to use your T-Mobile Home Internet to connect your computer, phone, and numerous other devices. Gauge your students’ skill level with the initial test and follow their progress.",
+                'about_text' => "Fast and reliable broadband for your home and business, with BDIX FTP and movie servers, 24/7 support and simple bKash payment. Tell us your area and we will get you connected.",
                 'about_image_1' => 'site/about_img01.jpg',
                 'about_image_2' => 'site/about_img02.jpg',
                 'counter_1' => 50,

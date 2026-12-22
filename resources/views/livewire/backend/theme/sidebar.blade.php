@@ -115,6 +115,22 @@
             </a>
         </li>
 
+        <li class="nav-submenu {{ Route::is('admin.about*') ? 'open' : '' }}">
+            <a class="nav-submenu-title">
+                <i class="feather icon-info"></i>
+                <span>About Page</span>
+                <i class="nav-submenu-arrow"></i>
+            </a>
+            <ul class="nav-menu menu-collapse" @if(Route::is('admin.about*')) style="display: block" @endif>
+                <li class="nav-menu-item {{ Route::is('admin.about.index') ? 'router-link-active' : '' }}">
+                    <a href="{{ route('admin.about.index') }}" wire:navigate>About &amp; Counters</a>
+                </li>
+                <li class="nav-menu-item {{ Route::is('admin.about-list.index') ? 'router-link-active' : '' }}">
+                    <a href="{{ route('admin.about-list.index') }}" wire:navigate>About List</a>
+                </li>
+            </ul>
+        </li>
+
         <li class="nav-submenu {{ Route::is('admin.home.*') ? 'open' : '' }}">
             <a class="nav-submenu-title">
                 <i class="feather icon-package"></i>

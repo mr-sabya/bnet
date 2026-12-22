@@ -107,6 +107,11 @@
                     </div>
 
 
+                    <div class="mb-3 form-check form-switch">
+                        <input type="checkbox" class="form-check-input" id="show_quote_modal" wire:model="show_quote_modal">
+                        <label class="form-check-label" for="show_quote_modal">Show "Get Internet Connection" popup on the home page</label>
+                    </div>
+
                     <div class="mb-3">
                         <label for="bkash_number" class="form-label">bKash Personal Number (Bkash payment page)</label>
                         <input type="text" id="bkash_number" class="form-control" wire:model="bkash_number" placeholder="01XXXXXXXXX">

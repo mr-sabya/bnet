@@ -50,6 +50,31 @@
                 </div>
             </div>
         </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-grp">
+                    <select class="form-select" id="district" wire:model.live="district_id">
+                        <option value="">Select District</option>
+                        @foreach($districts as $district)
+                        <option value="{{ $district->id }}" wire:key="district-{{ $district->id }}">{{ $district->name }}</option>
+                        @endforeach
+                    </select>
+                    <label for="district">District</label>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-grp">
+                    <select class="form-select" id="city" wire:model="city_id" @disabled(!$district_id)>
+                        <option value="">Select Area / City</option>
+                        @foreach($cities as $city)
+                        <option value="{{ $city->id }}" wire:key="city-{{ $city->id }}">{{ $city->name }}</option>
+                        @endforeach
+                    </select>
+                    <label for="city">Area / City</label>
+                    @error('city_id') <small class="text-danger">{{ $message }}</small> @enderror
+                </div>
+            </div>
+        </div>
         <div class="form-grp">
             <textarea name="address" id="address" autocomplete="off" wire:model.live="address"></textarea>
             <label for="address">Full Address</label>

@@ -12,9 +12,7 @@
                     <h2 class="title">{{ $about->about_title }}</h2>
                 </div>
                 <div class="about-content">
-                    <p>Yes! You'll be able to use your T-Mobile Home Internet to connect your computer, phone,
-                        and numerous other devices. Gauge your students’ skill level with the initial test and
-                        follow their progress.</p>
+                    <p>{{ $about->about_text }}</p>
                     <ul class="about-list">
                         @foreach($lists as $list)
                         <li>{{ $list->name }}</li>

@@ -45,7 +45,7 @@
                             <th>Name</th>
                             <th>Phone</th>
                             <th>Package</th>
-                            <th>Address</th>
+                            <th>Area</th><th>Address</th>
                             <th>Status</th>
                             <th>Date</th>
                             <th>Action</th>
@@ -61,6 +61,7 @@
                             </td>
                             <td><a href="tel:{{ $item->phone }}">{{ $item->phone }}</a></td>
                             <td>{{ $item->package->name ?? '-' }}</td>
+                            <td>{{ collect([$item->city->name ?? null, $item->district->name ?? null])->filter()->implode(', ') ?: '-' }}</td>
                             <td>{{ \Illuminate\Support\Str::limit($item->address, 30) }}</td>
                             <td>
                                 <select class="form-select form-select-sm w-auto" wire:change="quickStatus({{ $item->id }}, $event.target.value)">
@@ -81,7 +82,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="8" class="text-center">No {{ $page }} found!!</td>
+                            <td colspan="9" class="text-center">No {{ $page }} found!!</td>
                         </tr>
                         @endforelse
                     </tbody>
@@ -105,6 +106,7 @@
                     <p><strong>Phone:</strong> <a href="tel:{{ $quote->phone }}">{{ $quote->phone }}</a></p>
                     <p><strong>Email:</strong> {{ $quote->email ?: '-' }}</p>
                     <p><strong>Package:</strong> {{ $quote->package->name ?? '-' }} @if($quote->package)({{ $quote->package->bandwidth }}, ৳{{ $quote->package->price }})@endif</p>
+                    <p><strong>Area:</strong> {{ collect([$quote->city->name ?? null, $quote->district->name ?? null])->filter()->implode(', ') ?: '-' }}</p>
                     <p><strong>Address:</strong> {{ $quote->address }}</p>
                     <p><strong>Submitted:</strong> {{ $quote->created_at->format('d M Y, h:i A') }}</p>
                 </div>

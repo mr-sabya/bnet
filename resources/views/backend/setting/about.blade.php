@@ -1,9 +1,9 @@
 @extends('backend.layouts.app')
 
-@section('title', 'about Page')
+@section('title', 'About Page')
 
 @section('content')
 <div class="main">
-    <livewire:backend.setting.about-page />
+    <livewire:backend.about-page.about-section />
 </div>
 @endsection

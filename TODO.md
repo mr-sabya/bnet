@@ -44,12 +44,14 @@
 - [x] **Blog / News** — `posts` টেবিল, Admin CRUD (`/admin/post`, ছবি+রিচ-টেক্সট+draft/schedule), `/news` ও `/news/{slug}`, হোমে সর্বশেষ ৩টি; পোস্ট না থাকলে হোম সেকশন ও মেনু লুকায়
 - [x] **Brands / Partners** — Admin CRUD (`/admin/brand`), ফ্রন্টএন্ড ডাইনামিক (না থাকলে লুকায়)। ⚠️ এখন থিমের ডেমো লোগো আর দেখায় না — Admin থেকে নিজের পার্টনার লোগো যোগ করতে হবে
 - [x] **Skills** — টেবিল, মডেল ও seeder বাদ দেওয়া হয়েছে (About-এর `skill_section_*` ফিল্ড আলাদা, যেমন আছে তেমন)
-- [ ] **About List** — ফ্রন্টএন্ডে ব্যবহার হয় (About টেক্সটে), কিন্তু Admin এডিটর নেই; About টেক্সটে থিমের ফালতু লাইন ("Gauge your students’ skill level…") হার্ডকোড আছে — Admin থেকে এডিটযোগ্য করা
+- [x] **About পেজ Admin** — আসলে পুরো About এডিটরই ছিল না (খালি stub)। এখন `/admin/about-page` (title, intro, ২ ছবি, ৪ counter, skill/experience সেকশন) ও `/admin/about-list` (bullet points)। ফ্রন্টএন্ডের হার্ডকোড T-Mobile টেক্সট সরানো; `skill_section_video` fillable-এর typo ঠিক
 - [x] **Contact পেজের Map** — Site Setting-এ Google Map embed ফিল্ড (iframe বা URL; শুধু google.com/maps/embed গ্রহণ করে), খালি থাকলে লুকায়
-- [ ] **Quote Modal** — হার্ডকোড কনটেন্ট কিনা দেখা; Admin থেকে on/off ও টেক্সট
-- [ ] **Coverage area** — District/City টেবিল আছে কিন্তু ফ্রন্টএন্ডে কভারেজ চেক / Quote ফর্মে district-city সিলেক্ট নেই
+- [x] **Quote Modal** — Site Setting-এ on/off সুইচ
+- [x] **Coverage area** — Quote ফর্মে District → City (নির্ভরশীল সিলেক্ট, ঐচ্ছিক), Admin Quote লিস্ট/ডিটেইলে এলাকা, মেইলেও। (শুধু যাচাই: ডাটাবেসে এখন ১টি district/city — বেশি যোগ করতে হবে)
 - [x] **Admin: প্রোফাইল ও পাসওয়ার্ড পরিবর্তন** (`/admin/profile`); হেডারে আসল নাম/ইমেইল। ইউজার/রোল ম্যানেজমেন্ট বাকি (সম্ভবত দরকার নেই)
 - [x] **Bkash পেজ** — পারসোনাল নম্বর Site Setting থেকে এডিটযোগ্য (আগের নম্বর রেখে migrate করা হয়েছে)
+
+- [ ] **থিমের বাকি ডেমো টেক্সট** — DB কনটেন্টে এখনো "Netfix", "T-Mobile" আছে (Admin → Home Page সেকশন থেকে বদলাও; `HomePageSeeder`/`SettingSeeder`/`AboutPageSeeder`-ও আপডেট করা দরকার); `special-offer` ভিউতে হার্ডকোড "For Students"
 
 ### P3 — মান ও নিরাপত্তা
 - [ ] **ভ্যালিডেশন ও বাংলাদেশি ফোন ফরম্যাট** চেক (Quote `phone` শুধু `required`), spam/rate-limit (honeypot বা throttle)

@@ -30,9 +30,21 @@ class Quote extends Model
         'email',
         'package_id',
         'address',
+        'district_id',
+        'city_id',
         'status',
         'note',
     ];
+
+    public function district(): BelongsTo
+    {
+        return $this->belongsTo(District::class);
+    }
+
+    public function city(): BelongsTo
+    {
+        return $this->belongsTo(City::class);
+    }
 
     public function package(): BelongsTo
     {
