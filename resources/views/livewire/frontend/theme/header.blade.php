@@ -31,7 +31,7 @@
                     <!-- Mobile Menu  -->
                     <div class="mobile-menu">
                         <nav class="menu-box">
-                            <div class="close-btn"><i class="fal fa-times"></i></div>
+                            <div class="close-btn"><i class="fas fa-times"></i></div>
                             <!-- logo -->
                             <livewire:frontend.theme.logo className="nav-logo" />
                             <!-- logo end -->

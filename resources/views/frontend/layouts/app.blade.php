@@ -37,10 +37,13 @@
     <!-- Place favicon.ico in the root directory -->
 
     <!-- CSS here -->
+    <link rel="preload" href="{{ asset('assets/frontend/fonts/brand/hind-siliguri-400-bengali.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('assets/frontend/fonts/brand/plus-jakarta-sans-700-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/animate.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/magnific-popup.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/fontawesome-pro.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/vendor/fontawesome/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/owl.carousel.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/jquery.flipster.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/jquery-ui.css') }}">
@@ -51,6 +54,7 @@
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/slick.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/default.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/brand.css') }}?v={{ @filemtime(public_path('assets/frontend/css/brand.css')) }}">
     @livewireStyles
 </head>
 
@@ -59,7 +63,7 @@
 
     <!-- Preloader -->
     <div id="preloader">
-        <img src="{{ url('assets/frontend/imgs/preloader.gif') }}" alt="">
+        <span class="brand-loader" role="status" aria-label="Loading"></span>
     </div>
     <!-- Preloader-end -->
 

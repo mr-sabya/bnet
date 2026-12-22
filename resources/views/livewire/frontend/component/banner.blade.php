@@ -15,7 +15,7 @@
     </div>
     <div class="banner-phone">
         <div class="icon">
-            <i class="fal fa-mobile-android"></i>
+            <i class="fas fa-mobile-android"></i>
         </div>
         <div class="content">
             <span>Customer Service:</span>

@@ -12,9 +12,9 @@
                     <h3 class="contact-info-title">Direct Contact</h3>
                     <p>We are the broadband internet service provider at New</p>
                     <ul class="contact-info-list">
-                        <li><i class="fal fa-phone"></i> <a href="tel:{{ $setting->phone }}">{{ $setting->phone }}</a></li>
-                        <li><i class="fal fa-envelope"></i> <a href="mailto:{{ $setting->email }}"><span class="__cf_email__">{{ $setting->email }}</span></a></li>
-                        <li><i class="fal fa-map-marker-alt"></i> <span>{{ $setting->address }}</span></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:{{ $setting->phone }}">{{ $setting->phone }}</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:{{ $setting->email }}"><span class="__cf_email__">{{ $setting->email }}</span></a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span>{{ $setting->address }}</span></li>
                     </ul>
                 </div>
                 <div class="contact-info-wrap">

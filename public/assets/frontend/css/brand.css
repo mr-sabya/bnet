@@ -1,0 +1,316 @@
+/*
+ * BNET brand layer
+ * ----------------
+ * Loaded AFTER the purchased theme (style.css). Everything that makes the site look like BNET
+ * lives here: change the tokens in :root and the whole site follows. Do not edit theme files for styling.
+ *
+ *  Primary  teal   #0A8577  - actions, links, highlights (white text on it = 4.5:1, AA)
+ *  Navy     #0B2545         - headings, dark sections, hover state (white on it = 15:1)
+ *  Accent   amber  #FFB400  - small highlights only (badges, "popular", underline). Use navy text on it.
+ */
+:root {
+  /* brand tokens */
+  --brand-primary: #0A8577;
+  --brand-primary-dark: #076B60;
+  --brand-primary-soft: #E6F4F2;
+  --brand-navy: #0B2545;
+  --brand-navy-soft: #13315C;
+  --brand-accent: #FFB400;
+  --brand-surface: #F4F8FA;
+  --brand-ink: #4A5A6E;
+  --brand-line: #DCE5EA;
+  --brand-radius: 14px;
+  --brand-radius-lg: 20px;
+  --brand-shadow: 0 10px 30px -12px rgba(11, 37, 69, 0.25);
+  --brand-shadow-hover: 0 18px 40px -14px rgba(11, 37, 69, 0.35);
+
+  /* map brand tokens onto the theme's variables */
+  --bd-theme-primary: var(--brand-primary);
+  --bd-theme-secondary: var(--brand-navy);
+  --bd-heading-primary: var(--brand-navy);
+  --bd-text-body: var(--brand-ink);
+  --bd-text-paragraph: var(--brand-ink);
+  --bd-text-secondary: var(--brand-navy);
+  --bd-bg-1: var(--brand-navy);
+  --bd-border-primary: var(--brand-line);
+  --bd-border-secondary: var(--brand-navy-soft);
+  --bd-common-selection: var(--brand-navy);
+
+  /* typography: Hind Siliguri carries Bangla + Latin; Plus Jakarta Sans gives Latin headings character */
+  --bd-ff-body: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-heading: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --bd-ff-fontawesome: "Font Awesome 6 Free";
+}
+
+body {
+  font-family: var(--bd-ff-body);
+  color: var(--brand-ink);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--brand-primary);
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Section titles: accent bar instead of the theme's plain heading ---------- */
+.section-title .title {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  position: relative;
+}
+.section-title:not(.text-center) .title {
+  padding-bottom: 18px;
+}
+.section-title .title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: 4px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, var(--brand-primary) 0 70%, var(--brand-accent) 70% 100%);
+}
+.section-title.text-center .title::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Buttons: rounded-rectangle, lift on hover (replaces the theme's pill + circle-fill) ---------- */
+.btn {
+  border-radius: 12px;
+  text-transform: none;
+  font-family: var(--font-family-heading);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 16px 30px;
+  box-shadow: 0 8px 20px -10px rgba(10, 133, 119, 0.7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.btn::before,
+.transparent-btn::before {
+  display: none;
+}
+.btn:hover {
+  background: var(--brand-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -12px rgba(10, 133, 119, 0.8);
+}
+.btn.btn-link {
+  box-shadow: none;
+  transform: none;
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+.btn.btn-link:hover {
+  background: transparent;
+  color: var(--brand-primary-dark);
+  text-decoration: underline;
+}
+.transparent-btn {
+  background: transparent;
+  border: 2px solid var(--brand-primary);
+  color: var(--brand-primary);
+  padding: 14px 28px;
+  box-shadow: none;
+}
+.transparent-btn:hover {
+  background: var(--brand-primary);
+  color: #fff;
+}
+
+/* ---------- Cards ---------- */
+.pricing-three-item,
+.services-item,
+.blog-post-item,
+.contact-info-wrap,
+.card {
+  border-radius: var(--brand-radius-lg);
+}
+.pricing-three-item,
+.services-item {
+  border: 1px solid var(--brand-line);
+  box-shadow: var(--brand-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.pricing-three-item:hover,
+.services-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--brand-shadow-hover);
+  border-color: var(--brand-primary);
+}
+.blog-post-item .blog-post-thumb img,
+.about-img-wrap img,
+.services-inner-img img {
+  border-radius: var(--brand-radius);
+}
+.pricing-three-price {
+  font-family: var(--font-family-heading);
+  color: var(--brand-navy);
+}
+
+/* ---------- Forms ---------- */
+.contact-form .form-grp input,
+.contact-form .form-grp select,
+.contact-form .form-grp textarea,
+.form-select {
+  border-radius: 10px;
+}
+.contact-form .form-grp input:focus,
+.contact-form .form-grp select:focus,
+.contact-form .form-grp textarea:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-primary-soft);
+}
+.alert-success {
+  background: var(--brand-primary-soft);
+  border-color: var(--brand-primary);
+  color: var(--brand-navy);
+}
+
+/* ---------- Header / navigation ---------- */
+.navbar-wrap ul li a {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+}
+.navbar-wrap ul li.active > a,
+.navbar-wrap ul li:hover > a {
+  color: var(--brand-primary);
+}
+.scroll-top {
+  background: var(--brand-primary);
+  border-radius: 12px;
+}
+
+/* ---------- Preloader: brand "signal" ring instead of the theme GIF ---------- */
+#preloader {
+  background: #fff;
+}
+.brand-loader {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 4px solid var(--brand-primary-soft);
+  border-top-color: var(--brand-primary);
+  animation: brand-spin 0.9s linear infinite;
+}
+.brand-loader::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+}
+@keyframes brand-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-loader { animation-duration: 3s; }
+  .btn, .pricing-three-item, .services-item { transition: none; }
+  .btn:hover, .pricing-three-item:hover, .services-item:hover { transform: none; }
+}
+
+/* ---------- Footer ---------- */
+/* footer background comes from --bd-bg-1 (navy) via the token map above */
+
+/* ---------- Page header (breadcrumb): brand gradient + network pattern instead of the stock photo ---------- */
+.breadcrumb-bg {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280' fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='1.2'%3E%3Cpath d='M20 60L110 30L170 110L90 170ZM170 110L260 80M90 170L130 250L230 210L170 110M230 210L270 270'/%3E%3Cg fill='%23ffffff' fill-opacity='.18' stroke='none'%3E%3Ccircle cx='20' cy='60' r='4'/%3E%3Ccircle cx='110' cy='30' r='4'/%3E%3Ccircle cx='170' cy='110' r='5'/%3E%3Ccircle cx='90' cy='170' r='4'/%3E%3Ccircle cx='260' cy='80' r='4'/%3E%3Ccircle cx='130' cy='250' r='4'/%3E%3Ccircle cx='230' cy='210' r='5'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(120deg, var(--brand-navy) 0%, var(--brand-navy-soft) 45%, var(--brand-primary) 130%) !important;
+  background-size: 280px 280px, cover !important;
+  background-position: right top, center !important;
+  padding: 96px 0;
+}
+.breadcrumb-bg::before {
+  display: none;
+}
+.breadcrumb-content .title {
+  color: #fff;
+  font-size: clamp(32px, 5vw, 52px);
+}
+.breadcrumb-content .breadcrumb-item,
+.breadcrumb-content .breadcrumb-item a,
+.breadcrumb-content .breadcrumb-item.active,
+.breadcrumb-content .breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(255, 255, 255, 0.85);
+}
+.breadcrumb-content .breadcrumb-item a:hover {
+  color: var(--brand-accent);
+}
+
+/* ---------- Dark footer text (footer background is now navy) ---------- */
+.footer-wrap {
+  background: var(--brand-navy);
+  border-top: 4px solid var(--brand-primary);
+}
+.footer-wrap,
+.footer-wrap p,
+.footer-wrap li,
+.footer-wrap a,
+.footer-wrap .fw-list li a {
+  color: rgba(255, 255, 255, 0.78);
+}
+.footer-wrap .fw-title .title,
+.footer-wrap h1, .footer-wrap h2, .footer-wrap h3, .footer-wrap h4, .footer-wrap h5 {
+  color: #fff;
+}
+.footer-wrap a:hover {
+  color: var(--brand-accent);
+}
+
+/* ---------- Brand check icons (replace the theme's red/green PNG ticks) ---------- */
+.about-list li::before {
+  background-image: url("../imgs/icons/check-brand.svg");
+}
+
+/* centered / on-dark section titles: keep the accent bar centered (and readable on dark) */
+.cta-content .section-title .title::after,
+.white-title .title::after {
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(90deg, #fff 0 70%, var(--brand-accent) 70% 100%);
+}
+
+/* ---------- Footer details ---------- */
+.footer-social a {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.footer-social a:hover {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--brand-navy);
+}
+.footer-wrap .close {
+  color: var(--brand-accent);
+  opacity: 1;
+  float: none;
+}
+.fw-schedule-list li span.close,
+.footer-wrap .fw-schedule-list .close {
+  color: var(--brand-accent);
+}
