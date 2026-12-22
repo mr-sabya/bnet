@@ -1,0 +1,113 @@
+# BNET (ISP ওয়েবসাইট) — প্রজেক্ট টু-ডু লিস্ট
+
+স্ট্যাক: Laravel 10 + Livewire 3, ফ্রন্টএন্ড = কেনা HTML থিম (`theme/` ফোল্ডার, Bootstrap + Flaticon) থেকে সরাসরি আনা।
+শেষ অডিট: 2026-12-22
+
+---
+
+## ✅ ইতিমধ্যে কমপ্লিট
+
+### Backend (Admin panel — `/admin`)
+- [x] Admin login / logout (`adminauth` middleware)
+- [x] District CRUD, City CRUD
+- [x] FTP Server CRUD, Live TV (Movie Links) CRUD
+- [x] Internet Package CRUD
+- [x] Service CRUD (create / edit / list)
+- [x] Media library (Image upload/manager + ImageUploader helper)
+- [x] Site Setting (title, tagline, logo, favicon, ঠিকানা, ফোন, ইমেইল, সোশ্যাল লিংক)
+- [x] Home page সেকশন এডিটর: Banner, Price, Video, Service, CTA, Offer, Top Package
+- [x] About page সেকশন এডিটর
+
+### Frontend
+- [x] Home page — Banner, Pricing, Video, Services, CTA, Special Offer, Subscribe ডাইনামিক (DB থেকে)
+- [x] Header / Menu (FTP ও Movie links ডাইনামিক), Footer, Header-top ডাইনামিক
+- [x] About page (text, counter, experience ডাইনামিক)
+- [x] Get a Quote ফর্ম (DB-তে `quotes` সেভ হয়, package নির্বাচন সহ)
+- [x] Bkash payment নির্দেশনা পেজ
+- [x] Contact পেজে Quote form বসানো
+
+---
+
+## ❌ বাকি কাজ — Functionality
+
+### P1 — জরুরি (সাইট লাইভ করার আগে)
+- [x] **Admin: Quote/Connection Request ম্যানেজমেন্ট** — `/admin/quote`: লিস্ট, সার্চ/সর্ট/স্ট্যাটাস ফিল্টার, স্ট্যাটাস (new/contacted/connected/rejected), নোট, ডিলিট; সাইডবারে new-ব্যাজ
+- [x] **Quote জমা হলে নোটিফিকেশন** — সাইডবার ব্যাজ + Setting-এর ইমেইলে মেইল (ফেইল করলে লগ হয়)। ⚠️ `.env`-এ আসল SMTP দিতে হবে (এখন `mailpit`); SMS বাকি
+- [x] **Admin Dashboard** — আসল পরিসংখ্যান ও সর্বশেষ ৮টি request
+- [x] **Subscribe সেকশন ও Contact পেজ** — যাচাই: Subscribe আসলে 'Top Package' সেকশন (ফর্ম নেই), Contact-এ Quote ফর্মই কাজ করে; তাদের ভাঙা `pricing.html`/`contact.html` লিংক ঠিক করা হয়েছে
+- [x] **Services পেজ** (`/service`) — ভাঙা ছবির পাথ ঠিক। বাকি: `service/text`-এর টেক্সট এখনো হার্ডকোড; মেনুতে লিংক কমেন্ট-আউট (চাইলে চালু করবে)
+- [x] **Service Details পেজ** — `/service/{slug}` রুট+ভিউ, Services কার্ড ও footer থেকে লিংক
+- [~] **ভাঙা লিংক ঠিক করা** — Banner/CTA/Video/About/Footer/Services-এর থিম-লিংক ঠিক; footer-এর ফালতু shop-categories বদলে সার্ভিস লিংক। বাকি: Blog সেকশনের `blog*.html` (Blog মডিউলের সাথে, P2)
+
+### P2 — গুরুত্বপূর্ণ
+- [ ] **FAQ** — `faqs` টেবিল ও মডেল আছে, কিন্তু Admin CRUD নেই, ফ্রন্টএন্ডে `faq.blade.php` পুরো হার্ডকোড
+- [ ] **Blog / News** — মডেল, মাইগ্রেশন, Admin CRUD কিছুই নেই; `/news` পেজ ও হোমের Blog সেকশন হার্ডকোড (মেনুতে কমেন্ট-আউট)। হয় বানাও, নয় সরিয়ে দাও
+- [ ] **Brands / Partners সেকশন** — হার্ডকোড লোগো; Admin থেকে ম্যানেজ করার ব্যবস্থা
+- [ ] **Skills** (`skills` টেবিল + seeder আছে) — About পেজে ব্যবহার/Admin এডিট আছে কিনা যাচাই
+- [ ] **About List** এডিটর (মডেল আছে) — Admin-এ আছে কিনা যাচাই
+- [ ] **Contact পেজের Map** — হার্ডকোড iframe → Setting থেকে map link/embed
+- [ ] **Quote Modal** — হার্ডকোড কনটেন্ট কিনা দেখা; Admin থেকে on/off ও টেক্সট
+- [ ] **Coverage area** — District/City টেবিল আছে কিন্তু ফ্রন্টএন্ডে কভারেজ চেক / Quote ফর্মে district-city সিলেক্ট নেই
+- [ ] **Admin: পাসওয়ার্ড/প্রোফাইল পরিবর্তন**, ইউজার/রোল ম্যানেজমেন্ট (এখন শুধু লগইন)
+- [ ] **Bkash পেজ** — পেমেন্ট নম্বর/নির্দেশনা Setting থেকে এডিটযোগ্য করা (এখন ভিউতে হার্ডকোড হলে)
+
+### P3 — মান ও নিরাপত্তা
+- [ ] **ভ্যালিডেশন ও বাংলাদেশি ফোন ফরম্যাট** চেক (Quote `phone` শুধু `required`), spam/rate-limit (honeypot বা throttle)
+- [ ] **Delete কনফার্মেশন + soft delete** সব CRUD-এ
+- [ ] **Pagination / search / filter** Admin লিস্টে
+- [ ] **SEO** — `<meta description` খালি; per-page title/description/OG image, sitemap.xml, robots.txt
+- [ ] **Performance** — `Setting::first()` প্রতি রিকোয়েস্টে বহুবার কুয়েরি (layout + প্রতিটি কম্পোনেন্ট) → cache / shared view data; ছবি অপটিমাইজ (WebP, lazy load); অব্যবহৃত CSS/JS (থিমের slick, flipster, jquery-ui ইত্যাদি) বাদ
+- [ ] **Vite/asset বিল্ড** — এখন পুরনো `public/assets` সরাসরি; ফাইল মিনিফাই/ভার্সনিং
+- [ ] **টেস্ট** — শুধু ExampleTest আছে; Quote ফর্ম, Admin auth, CRUD-এর Feature test
+- [ ] **Seeder** — Package/Service/Faq/District/Admin user-এর seeder (নতুন সেটআপে ডেমো ডাটা) + `.env.example` আপডেট
+- [ ] **প্রোডাকশন** — `APP_DEBUG=false`, ব্যাকআপ, error pages (404/500 ডিজাইন), HTTPS
+- [ ] **README** বদলানো (এখন Laravel ডিফল্ট) — সেটআপ ও admin লগইন নির্দেশনা
+
+---
+
+## 🎨 ফ্রন্টএন্ড ডিজাইন — ইউনিকনেস (থিম কপি থেকে নিজস্ব পরিচয়)
+
+বর্তমান অবস্থা: ক্রেতা-থিমের (`theme/`) লেআউট, সেকশন ক্রম, ছবি, আইকন, রং সবই প্রায় হুবহু। লক্ষ্য: BNET-এর নিজস্ব ব্র্যান্ড-লুক।
+
+### D1 — ব্র্যান্ড ফাউন্ডেশন (আগে এটা)
+- [ ] **ব্র্যান্ড আইডেন্টিটি ঠিক করা** — লোগো, প্রাইমারি/সেকেন্ডারি/অ্যাকসেন্ট রং প্যালেট (থিমের ডিফল্ট রং বাদ), বাংলাদেশি ISP-র উপযোগী টোন
+- [ ] **CSS ডিজাইন টোকেন** — `default.css`/`style.css`-এ হার্ডকোড রং → CSS variables (`--brand-primary` ইত্যাদি)
+- [ ] **টাইপোগ্রাফি** — নতুন ফন্ট জোড়া (হেডিং + বডি) + **বাংলা ফন্ট সাপোর্ট** (Hind Siliguri / Noto Sans Bengali)
+- [ ] **আইকন সেট** — Flaticon থিম আইকন বদলে নিজস্ব/ভিন্ন সেট (Lucide/Phosphor/কাস্টম SVG); `fontawesome-pro.css` লাইসেন্স যাচাই (Pro ফাইল থিম থেকে কপি করা — ঝুঁকি)
+- [ ] **ছবি/ইলাস্ট্রেশন** — থিমের স্টক ছবি (`imgs/images/*`, banner, blog_thumb) বদলে নিজস্ব ছবি/কাস্টম ইলাস্ট্রেশন (রাউটার, ফাইবার, টিম, ইনস্টলেশন)
+- [ ] **Preloader, বাটন স্টাইল, কার্ড শ্যাডো, বর্ডার-রেডিয়াস, হোভার অ্যানিমেশন** — নিজস্ব স্টাইল-গাইড
+
+### D2 — হোম পেজ রিডিজাইন
+- [ ] **Hero/Banner** — নতুন লেআউট (স্প্লিট হিরো / স্পিড-ফোকাসড ডিজাইন, লাইভ "স্পিড মিটার" গ্রাফিক, সরাসরি CTA "কানেকশন নিন")
+- [ ] **Pricing কার্ড** — থিমের কার্ড বদলে নতুন ডিজাইন; "Popular" ব্যাজ, স্পিড তুলনা, মাসিক/বার্ষিক টগল
+- [ ] **সেকশন ক্রম ও ভিজ্যুয়াল রিদম** — থিমের ক্রম (Banner→Pricing→Video→Services→CTA→Offer→Subscribe→FAQ→Blog→Brands) ভেঙে নিজস্ব স্টোরিলাইন (যেমন: কভারেজ চেক → প্যাকেজ → কেন BNET → FTP/Movie হাইলাইট → পেমেন্ট → FAQ)
+- [ ] **নতুন সেকশন যোগ** — "BDIX FTP/Movie সার্ভার হাইলাইট" (এটাই BNET-এর ইউএসপি, থিমে নেই), কভারেজ ম্যাপ/এলাকা চেকার, কাস্টমার রিভিউ, কানেকশন নেওয়ার ৩-ধাপ প্রসেস
+- [ ] **ডিভাইডার/ব্যাকগ্রাউন্ড** — থিমের wave/shape ছবির বদলে নিজস্ব SVG ডিভাইডার, গ্রেডিয়েন্ট/মেশ
+- [ ] **মাইক্রো-ইন্টারঅ্যাকশন** — `wow.js` ডিফল্ট fadeIn সরিয়ে স্ক্রল-ভিত্তিক হালকা অ্যানিমেশন, কাউন্টার, হোভার ইফেক্ট
+
+### D3 — ভেতরের পেজ
+- [ ] **Header/Footer** — নতুন নেভ স্টাইল (sticky glass/compact), মোবাইল মেনু রিডিজাইন, footer-এ কুইক লিংক + পেমেন্ট আইকন (bKash/Nagad) + হেল্পলাইন
+- [ ] **Breadcrumb** — থিমের ব্যানার-ইমেজ ব্রেডক্রাম্ব বদলে সরল/ব্র্যান্ডেড হেডার
+- [ ] **About পেজ** — থিমের লেআউটের বদলে স্টোরি + টাইমলাইন + টিম
+- [ ] **Contact পেজ** — কুইক অ্যাকশন (কল / WhatsApp / bKash), অফিস ম্যাপ, সাপোর্ট টাইম
+- [ ] **Quote/Get Connection ফর্ম** — মাল্টি-স্টেপ ফর্ম, প্যাকেজ ভিজ্যুয়াল সিলেক্টর, সাকসেস স্ক্রিন/অ্যানিমেশন
+- [ ] **Bkash পেজ** — স্টেপ-বাই-স্টেপ ভিজ্যুয়াল গাইড, কপি-বাটন নম্বরে
+- [ ] **FTP / Movie Links** — মেনু ড্রপডাউনের বদলে নিজস্ব ল্যান্ডিং পেজ (কার্ড গ্রিড, সার্চ, স্ট্যাটাস অনলাইন/অফলাইন)
+- [ ] **404 / 500 পেজ** — ব্র্যান্ডেড ডিজাইন
+
+### D4 — UX / প্রযুক্তিগত
+- [ ] **Mobile-first পরীক্ষা** (বেশিরভাগ ইউজার মোবাইলে) — টাচ-ফ্রেন্ডলি CTA, স্টিকি "কানেকশন নিন"/কল বাটন
+- [ ] **বাংলা/ইংরেজি ভাষা টগল** (ঐচ্ছিক, লোকাল ইউজারদের জন্য বড় সুবিধা)
+- [ ] **ডার্ক মোড** (ঐচ্ছিক)
+- [ ] **অ্যাক্সেসিবিলিটি** — কনট্রাস্ট, alt টেক্সট, ফোকাস স্টেট
+- [ ] **ফ্লোটিং WhatsApp/কল উইজেট**, ফেসবুক মেসেঞ্জার চ্যাট (Live Chat বাটন এখন `href="#"`)
+- [ ] **অব্যবহৃত থিম ফাইল পরিষ্কার** — `theme/` ফোল্ডার ও `public/assets/frontend`-এর অপ্রয়োজনীয় CSS/JS/ছবি; থিমের লাইসেন্স/ক্রেডিট কমেন্ট যাচাই
+
+---
+
+## প্রস্তাবিত ক্রম
+1. **P1 ফাংশনালিটি** (Quote ম্যানেজমেন্ট, নোটিফিকেশন, ড্যাশবোর্ড, ভাঙা পেজ/লিংক)
+2. **D1 ব্র্যান্ড ফাউন্ডেশন** (রং, ফন্ট, আইকন, ছবি)
+3. **D2 হোম পেজ রিডিজাইন** → **D3 ভেতরের পেজ**
+4. **P2 কনটেন্ট মডিউল** (FAQ, Blog, Brands) — রিডিজাইনের সাথে একসাথে করলে ডাবল কাজ কমে
+5. **P3 মান/সিকিউরিটি/SEO/টেস্ট**, তারপর লাইভ

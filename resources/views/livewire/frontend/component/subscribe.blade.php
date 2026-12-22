@@ -15,7 +15,7 @@
                     <h4 class="title">{!! $home->top_section_subtext !!}</h4>
                     <div class="subscribe-plan">
                         <h2 class="price"><span>Only</span> ৳{{ $package->price }}<sub>/Mon</sub></h2>
-                        <a href="pricing.html" class="btn btn-link">View All Plans</a>
+                        <a href="{{ route('home') }}#pricing" wire:navigate class="btn btn-link">View All Plans</a>
                     </div>
                 </div>
             </div>

@@ -20,7 +20,7 @@
                         <li>{{ $list->name }}</li>
                         @endforeach
                     </ul>
-                    <a href="contact.html" class="btn transparent-btn">Get Started</a>
+                    <a href="{{ route('contact') }}" wire:navigate class="btn transparent-btn">Get Started</a>
                 </div>
             </div>
         </div>

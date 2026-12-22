@@ -15,9 +15,9 @@
                         <i class="{{ $service->icon }}"></i>
                     </div>
                     <div class="services-content">
-                        <h3 class="title"><a href="services-details.html">{{ $service->name }}</a></h3>
+                        <h3 class="title"><a href="{{ route('service.show', $service->slug) }}" wire:navigate>{{ $service->name }}</a></h3>
                         <p>{{ $service->text }}</p>
-                        <a href="services-details.html" class="btn btn-link">Read more</a>
+                        <a href="{{ route('service.show', $service->slug) }}" wire:navigate class="btn btn-link">Read more</a>
                     </div>
                 </div>
             </div>

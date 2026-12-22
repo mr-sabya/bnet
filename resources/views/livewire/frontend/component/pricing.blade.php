@@ -1,4 +1,4 @@
-<section class="pricing-three-area section-space">
+<section id="pricing" class="pricing-three-area section-space">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-xl-8 col-lg-10 col-md-11">

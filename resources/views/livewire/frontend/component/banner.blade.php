@@ -8,7 +8,7 @@
                     <div class="banner-price wow fadeInUp" data-wow-delay=".6s">
                         <h3 class="price">৳{{ $home->banner_package_price }}<sub>/Month</sub></h3>
                     </div>
-                    <a href="pricing.html" class="btn wow fadeInUp" data-wow-delay=".8s">Get Started</a>
+                    <a href="{{ route('quote') }}" wire:navigate class="btn wow fadeInUp" data-wow-delay=".8s">Get Started</a>
                 </div>
             </div>
         </div>

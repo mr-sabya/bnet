@@ -27,6 +27,29 @@ class QuoteForm extends Component
         }
     }
 
+    /**
+     * Email the site admin about a new request. Never blocks the visitor if mail fails.
+     */
+    protected function notifyAdmin(Quote $quote): void
+    {
+        try {
+            $to = \App\Models\Setting::where('id', 1)->value('email');
+            if (!$to) {
+                return;
+            }
+            $package = \App\Models\Package::find($quote->package_id);
+            $body = "New connection request\n\n"
+                . "Name: {$quote->name}\nPhone: {$quote->phone}\nEmail: " . ($quote->email ?: '-') . "\n"
+                . "Package: " . ($package->name ?? '-') . "\nAddress: {$quote->address}\n\n"
+                . route('admin.quote.index');
+            \Illuminate\Support\Facades\Mail::raw($body, function ($m) use ($to) {
+                $m->to($to)->subject('New connection request - ' . config('app.name'));
+            });
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Quote notification mail failed: ' . $e->getMessage());
+        }
+    }
+
     public function store()
     {
         // dd($this->email);
@@ -43,13 +66,15 @@ class QuoteForm extends Component
         try {
 
 
-            Quote::create([
+            $quote = Quote::create([
                 'name' => $this->name,
                 'phone' => $this->phone,
                 'email' => $this->email,
                 'package_id' => $this->package_id,
                 'address' => $this->address,
             ]);
+
+            $this->notifyAdmin($quote);
 
             $this->resetFields();
 

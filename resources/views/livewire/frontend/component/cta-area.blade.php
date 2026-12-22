@@ -7,7 +7,7 @@
                         <h2 class="title">{{ $home->cta_section_heading }}</h2>
                     </div>
                     <div class="cta-btn-wrap">
-                        <a href="pricing.html" class="btn">View our Plans</a>
+                        <a href="{{ route('home') }}#pricing" wire:navigate class="btn">View our Plans</a>
                         <span class="or">OR</span>
                         <a href="tel:{{ $setting->phone }}" class="btn transparent-btn">{{ $setting->phone }}</a>
                     </div>

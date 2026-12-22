@@ -11,6 +11,7 @@ class Footer extends Component
     {
         return view('livewire.frontend.theme.footer', [
             'setting' => Setting::where('id', 1)->first(),
+            'services' => \App\Models\Service::orderBy('id', 'ASC')->get(),
         ]);
     }
 }

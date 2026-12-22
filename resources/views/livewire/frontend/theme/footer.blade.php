@@ -28,14 +28,12 @@
                 <div class="col-2">
                     <div class="footer-widget">
                         <div class="fw-title">
-                            <h4 class="title">Categories</h4>
+                            <h4 class="title">Our Services</h4>
                         </div>
                         <ul class="fw-list">
-                            <li><a href="services-details.html">Laptops & Computers</a></li>
-                            <li><a href="services-details.html">Home & Life Style</a></li>
-                            <li><a href="services-details.html">Men's Fashion</a></li>
-                            <li><a href="services-details.html">Women's Fashion</a></li>
-                            <li><a href="services-details.html">Sport & Gyms</a></li>
+                            @foreach($services as $service)
+                            <li><a href="{{ route('service.show', $service->slug) }}" wire:navigate>{{ $service->name }}</a></li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>
@@ -45,11 +43,10 @@
                             <h4 class="title">About Company</h4>
                         </div>
                         <ul class="fw-list">
-                            <li><a href="about-us.html">About Company</a></li>
-                            <li><a href="contact.html">Contact Us</a></li>
-                            <li><a href="contact.html">Privacy policy</a></li>
-                            <li><a href="contact.html">Terms & Conditions</a></li>
-                            <li><a href="contact.html">Mission & Vision</a></li>
+                            <li><a href="{{ route('about') }}" wire:navigate>About Company</a></li>
+                            <li><a href="{{ route('contact') }}" wire:navigate>Contact Us</a></li>
+                            <li><a href="{{ route('quote') }}" wire:navigate>Get a Quote</a></li>
+                            <li><a href="{{ route('payment') }}" wire:navigate>Bkash Payment</a></li>
                         </ul>
                     </div>
                 </div>

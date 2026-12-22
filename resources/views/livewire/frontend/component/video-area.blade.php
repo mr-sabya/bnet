@@ -34,7 +34,7 @@
                             </div>
                         </div>
                     </div>
-                    <a href="pricing.html" class="btn">Try Us Free</a>
+                    <a href="{{ route('quote') }}" wire:navigate class="btn">Try Us Free</a>
                 </div>
             </div>
         </div>

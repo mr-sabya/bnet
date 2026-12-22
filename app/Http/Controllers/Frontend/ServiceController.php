@@ -10,6 +10,13 @@ class ServiceController extends Controller
     //
     public function index()
     {
-        return view('frontend.service.index');    
+        return view('frontend.service.index');
+    }
+
+    public function show(string $slug)
+    {
+        $service = \App\Models\Service::where('slug', $slug)->firstOrFail();
+
+        return view('frontend.service.show', compact('service'));
     }
 }

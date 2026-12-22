@@ -17,10 +17,10 @@
                     <p>Home Internet to connect your computer, phone, and other devices in your home
                         simultaneously.</p>
                     <ul class="services-inner-list">
-                        <li><img src="assets/imgs/icons/check.png" alt=""> We ensure quality service</li>
-                        <li><img src="assets/imgs/icons/check.png" alt=""> 24/7 VIP support</li>
-                        <li><img src="assets/imgs/icons/check.png" alt=""> Skilled technical team</li>
-                        <li><img src="assets/imgs/icons/check.png" alt=""> Free internet in new connection</li>
+                        <li><img src="{{ url('assets/frontend/imgs/icons/check.png') }}" alt=""> We ensure quality service</li>
+                        <li><img src="{{ url('assets/frontend/imgs/icons/check.png') }}" alt=""> 24/7 VIP support</li>
+                        <li><img src="{{ url('assets/frontend/imgs/icons/check.png') }}" alt=""> Skilled technical team</li>
+                        <li><img src="{{ url('assets/frontend/imgs/icons/check.png') }}" alt=""> Free internet in new connection</li>
                     </ul>
                 </div>
             </div>

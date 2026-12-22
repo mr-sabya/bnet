@@ -14,6 +14,15 @@
                 <span class="nav-menu-item-title">Dashboard</span>
             </a>
         </li>
+        <li class="nav-menu-item {{ Route::is('admin.quote.index') ? 'router-link-active' : '' }}">
+            <a href="{{ route('admin.quote.index') }}" wire:navigate>
+                <i class="feather icon-users"></i>
+                <span class="nav-menu-item-title">Connection Requests</span>
+                @if(($newQuotes = \App\Models\Quote::where('status', 'new')->count()) > 0)
+                <span class="badge bg-danger ms-2">{{ $newQuotes }}</span>
+                @endif
+            </a>
+        </li>
         <li class="nav-group-title">APPS</li>
         <li class="nav-submenu {{ Route::is('admin.district.index') || Route::is('admin.city.index') ? 'open' : '' }}">
             <a class="nav-submenu-title">
