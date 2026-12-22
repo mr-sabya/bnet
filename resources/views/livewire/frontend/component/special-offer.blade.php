@@ -4,7 +4,7 @@
             <div class="col-lg-6 order-0 order-lg-2">
                 <div class="special-offer-img wow fadeInRight" data-wow-delay=".2s">
                     <img src="{{ getFileUrl($home->offer_section_image) }}" alt="">
-                    <div class="special-offer-text">For Students</div>
+                    <div class="special-offer-text">Best value</div>
                     <div class="special-offer-mbps">
                         <span>UP TO</span>
                         <h3 class="title">{{ $package->bandwidth }} MB</h3>

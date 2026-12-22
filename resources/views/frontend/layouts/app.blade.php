@@ -1,5 +1,6 @@
 <!doctype html>
 <html class="no-js" lang="en">
+<script>document.documentElement.classList.add('js');</script>
 
 <head>
     @php
@@ -55,6 +56,7 @@
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/default.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/brand.css') }}?v={{ @filemtime(public_path('assets/frontend/css/brand.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home.css') }}?v={{ @filemtime(public_path('assets/frontend/css/home.css')) }}">
     @livewireStyles
 </head>
 
@@ -118,6 +120,28 @@
             window.addEventListener('load', function () { setTimeout(hidePreloader, 500); });
             document.addEventListener('livewire:navigated', function () { setTimeout(hidePreloader, 500); });
             setTimeout(hidePreloader, 4000);
+        })();
+    </script>
+
+    <script data-navigate-once="true">
+        // Scroll-reveal for .reveal blocks; re-armed after every wire:navigate page swap.
+        (function () {
+            function arm() {
+                var items = document.querySelectorAll('.reveal:not(.is-visible)');
+                if (!('IntersectionObserver' in window)) { items.forEach(function (e) { e.classList.add('is-visible'); }); return; }
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+                    });
+                }, { threshold: 0.12 });
+                items.forEach(function (e) { io.observe(e); });
+            }
+            document.addEventListener('DOMContentLoaded', arm);
+            document.addEventListener('livewire:navigated', arm);
+            // components that render after load (Livewire updates)
+            document.addEventListener('livewire:initialized', function () {
+                if (window.Livewire && Livewire.hook) Livewire.hook('morph.added', function () { setTimeout(arm, 30); });
+            });
         })();
     </script>
 

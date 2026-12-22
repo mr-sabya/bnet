@@ -13,6 +13,10 @@
                     <input type="hidden" wire:model="packageId">
                     @endif
 
+                    <div class="mb-3 form-check form-switch">
+                        <input type="checkbox" class="form-check-input" id="is_popular" wire:model="is_popular">
+                        <label class="form-check-label" for="is_popular">Mark as "Most popular" (badge on the website)</label>
+                    </div>
                     <div class="mb-3">
                         <label for="name" class="form-label">{{ $page }} Name</label>
                         <input type="text" id="name" class="form-control" name="name" wire:model.live="name" placeholder="{{ $page }} Name">

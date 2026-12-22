@@ -1,41 +1,32 @@
-<section id="pricing" class="pricing-three-area section-space">
+<section id="pricing" class="plans section-space">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-xl-8 col-lg-10 col-md-11">
+            <div class="col-xl-8 col-lg-10">
                 <div class="section-title text-center mb-55">
                     <h2 class="title">{{ $home->package_section_heading }}</h2>
                     <p>{{ $home->package_section_text }}</p>
                 </div>
             </div>
         </div>
-        <div class="row justify-content-center">
+        @php $maxSpeed = max(1, (int) $packages->max('bandwidth')); @endphp
+        <div class="row justify-content-center gy-4">
             @foreach($packages as $package)
-            <div class="col-xl-4 col-lg-4 col-md-6 col-sm-8">
-                <div class="pricing-three-item mb-30">
-                    <div class="pricing-three-head">
-                        <h4 class="title">{{ $package->name }}</h4>
-                        <span class="devices-support">{{ $package->bandwidth }}mbps</span>
-                        <ul class="devices-icon-wrap">
-                            <li><i class="flaticon-tv"></i></li>
-                            <li><i class="flaticon-wifi-router-1"></i></li>
-                            <li><i class="flaticon-device"></i></li>
-                            <li><i class="flaticon-laptop"></i></li>
-                        </ul>
-                    </div>
-                    <div class="pricing-three-list">
-                        <ul>
-                            <li>{{ $package->feature_1 }}</li>
-                            <li>{{ $package->feature_2 }}</li>
-                            <li>{{ $package->feature_3 }}</li>
-                            <li>{{ $package->feature_4 }}</li>
-                            <li>{{ $package->feature_5 }}</li>
-                            <li>{{ $package->feature_6 }}</li>
-                            <li>{{ $package->feature_7 }}</li>
-                        </ul>
-                    </div>
-                    <h2 class="pricing-three-price"><span>৳</span> {{ $package->price }}<span>/mon</span></h2>
-                    <a href="{{ route('quote') }}?package={{ $package->id }}" wire:navigate class="btn transparent-btn">Get Started</a>
-                </div>
+            <div class="col-xl-4 col-lg-4 col-md-6">
+                <article class="plan reveal {{ $package->is_popular ? 'plan--popular' : '' }}">
+                    @if($package->is_popular)<span class="plan__badge"><i class="fas fa-star"></i> Most popular</span>@endif
+                    <h3 class="plan__name">{{ $package->name }}</h3>
+                    <div class="plan__speed"><strong>{{ $package->bandwidth }}</strong><span>Mbps</span></div>
+                    <div class="plan__bar" role="presentation"><i style="width: {{ max(8, round($package->bandwidth / $maxSpeed * 100)) }}%"></i></div>
+                    <ul class="plan__features">
+                        @foreach(range(1, 7) as $n)
+                        @if(filled($package->{'feature_'.$n}))
+                        <li><i class="fas fa-check"></i> {{ $package->{'feature_'.$n} }}</li>
+                        @endif
+                        @endforeach
+                    </ul>
+                    <div class="plan__price"><span>৳</span>{{ $package->price }}<small>/month</small></div>
+                    <a href="{{ route('quote') }}?package={{ $package->id }}" wire:navigate class="btn {{ $package->is_popular ? '' : 'transparent-btn' }} plan__cta">Get this plan</a>
+                </article>
             </div>
             @endforeach
         </div>

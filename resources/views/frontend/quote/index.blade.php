@@ -21,7 +21,7 @@
 
                 @endphp
 
-                <livewire:frontend.component.quote-form id="{{ $id }}" />
+                <livewire:frontend.component.quote-form id="{{ $id }}" :district="request('district')" :city="request('city')" />
                 <p class="mt-4 mb-4 text-center border-top pt-2">
                     You will receive our confirmation in your number about our coverage area in your region.
                 </p>

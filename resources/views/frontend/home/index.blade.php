@@ -2,47 +2,31 @@
 
 
 @section('content')
-<!-- banner-area -->
 <livewire:frontend.component.banner />
-<!-- banner-area-end -->
 
-<!-- pricing-area -->
+<livewire:frontend.component.coverage-checker />
+
 <livewire:frontend.component.pricing />
-<!-- pricing-area-end -->
 
-<!-- video-area -->
-<livewire:frontend.component.video-area />
-<!-- video-area-end -->
+<livewire:frontend.component.bdix />
 
-<!-- services-area -->
 <livewire:frontend.component.services />
-<!-- services-area-end -->
 
-<!-- cta-area -->
-<livewire:frontend.component.cta-area />
-<!-- cta-area-end -->
+<livewire:frontend.component.process />
 
-<!-- special-offer-area -->
-<livewire:frontend.component.special-offer />
-<!-- special-offer-area-end -->
+<livewire:frontend.component.video-area />
 
-<!-- subscribe-area -->
 <livewire:frontend.component.subscribe />
-<!-- subscribe-area-end -->
 
-<!-- faq-area -->
+<livewire:frontend.component.special-offer />
+
+<livewire:frontend.component.cta-area />
+
 <livewire:frontend.component.faq />
-<!-- faq-area-end -->
 
-<!-- blog-area -->
 <livewire:frontend.component.blog />
-<!-- blog-area-end -->
 
-<!-- brand-area -->
 <livewire:frontend.component.brands />
-<!-- brand-area-end -->
-
-
 
 @if(Session::get('showmodal') != 'dontshow' && \App\Models\Setting::current()?->show_quote_modal)
 <!-- quote-modal -->

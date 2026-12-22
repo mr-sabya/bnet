@@ -28,10 +28,17 @@ class QuoteForm extends Component
         $this->city_id = '';
     }
 
-    public function mount($id = '')
+    public function mount($id = '', $district = '', $city = '')
     {
         if($id != ''){
             $this->package_id = $id;
+        }
+
+        if ($district && \App\Models\District::whereKey($district)->exists()) {
+            $this->district_id = $district;
+            if ($city && \App\Models\City::whereKey($city)->where('district_id', $district)->exists()) {
+                $this->city_id = $city;
+            }
         }
     }
 

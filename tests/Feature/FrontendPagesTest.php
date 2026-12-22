@@ -2,7 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Frontend\Component\CoverageChecker;
+use App\Livewire\Frontend\Component\QuoteForm;
+use App\Models\City;
+use App\Models\District;
+use App\Models\FtpServer;
+use App\Models\Package;
 use App\Models\Post;
+use Livewire\Livewire;
 use App\Models\Service;
 use Database\Seeders\AboutListSeeder;
 use Database\Seeders\AboutPageSeeder;
@@ -64,5 +71,42 @@ class FrontendPagesTest extends TestCase
 
         $this->get('/sitemap.xml')->assertOk()->assertSee(url('/news/live'), false)->assertSee(url('/about'), false);
         $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /admin')->assertSee(url('/sitemap.xml'));
+    }
+
+    public function test_popular_badge_and_empty_features_on_plans(): void
+    {
+        $pkg = Package::first();
+        $pkg->update(['is_popular' => true, 'feature_5' => 'Special feature', 'feature_6' => null, 'feature_7' => null]);
+
+        $html = $this->get('/')->assertOk()->assertSee('Most popular')->assertSee('Special feature')->getContent();
+
+        $this->assertSame(1, substr_count($html, 'plan__badge"'));
+        $this->assertStringNotContainsString('<li><i class="fas fa-check"></i> </li>', $html);
+    }
+
+    public function test_coverage_checker_only_shows_with_areas_and_redirects_with_prefill(): void
+    {
+        $this->get('/')->assertDontSee('Is BNET available in your area?');
+
+        $d = District::create(['name' => 'Khulna']);
+        $c = City::create(['name' => 'Sonadanga', 'district_id' => $d->id]);
+
+        $this->get('/')->assertSee('Is BNET available in your area?');
+
+        Livewire::test(CoverageChecker::class)->set('district_id', $d->id)->set('city_id', $c->id)->call('check')
+            ->assertRedirect(route('quote', ['district' => $d->id, 'city' => $c->id]));
+
+        Livewire::test(QuoteForm::class, ['district' => $d->id, 'city' => $c->id])
+            ->assertSet('district_id', $d->id)->assertSet('city_id', $c->id);
+        Livewire::test(QuoteForm::class, ['district' => 9999, 'city' => 9999])->assertSet('district_id', null);
+    }
+
+    public function test_bdix_section_lists_ftp_servers_only_when_present(): void
+    {
+        $this->get('/')->assertDontSee('Local BDIX servers');
+
+        FtpServer::create(['name' => 'x', 'title' => 'Cloud Server', 'link' => 'http://10.0.0.1']);
+
+        $this->get('/')->assertSee('Local BDIX servers')->assertSee('Cloud Server');
     }
 }

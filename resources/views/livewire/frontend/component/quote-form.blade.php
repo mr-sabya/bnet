@@ -40,7 +40,7 @@
             </div>
             <div class="col-md-6">
                 <div class="form-grp">
-                    <select class="form-select" id="package" wire:model.live="package_id">
+                    <select class="form-select no-nice" id="package" wire:model.live="package_id">
                         <option value="">Select Package</option>
                         @foreach($packages as $package)
                         <option value="{{ $package->id }}" wire:key="package-{{ $package->id }}">{{ $package->bandwidth }} mbps - ৳{{ $package->price }}/Month</option>
@@ -56,7 +56,7 @@
         <div class="row mb-4">
             <div class="col-md-6">
                 <div class="form-grp">
-                    <select class="form-select" id="district" wire:model.live="district_id">
+                    <select class="form-select no-nice" id="district" wire:model.live="district_id">
                         <option value="">Select District</option>
                         @foreach($districts as $district)
                         <option value="{{ $district->id }}" wire:key="district-{{ $district->id }}">{{ $district->name }}</option>
@@ -67,7 +67,7 @@
             </div>
             <div class="col-md-6">
                 <div class="form-grp">
-                    <select class="form-select" id="city" wire:model="city_id" @disabled(!$district_id)>
+                    <select class="form-select no-nice" id="city" wire:model="city_id" @disabled(!$district_id)>
                         <option value="">Select Area / City</option>
                         @foreach($cities as $city)
                         <option value="{{ $city->id }}" wire:key="city-{{ $city->id }}">{{ $city->name }}</option>

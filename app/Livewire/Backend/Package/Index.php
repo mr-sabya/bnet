@@ -13,7 +13,7 @@ class Index extends Component
     use WithPagination, WithoutUrlPagination;
     public $page = "Package", $addData = true, $updateData = false, $deleteId, $shortby = "id", $short = "ASC", $search = "";
     // page field
-    public $name, $bandwidth, $price, $feature_1, $feature_2, $feature_3, $feature_4, $feature_5, $feature_6, $feature_7, $packageId, $package;
+    public $is_popular = false, $name, $bandwidth, $price, $feature_1, $feature_2, $feature_3, $feature_4, $feature_5, $feature_6, $feature_7, $packageId, $package;
 
 
     public function clearShort()
@@ -39,6 +39,7 @@ class Index extends Component
         $this->feature_5 = '';
         $this->feature_6 = '';
         $this->feature_7 = '';
+        $this->is_popular = false;
     }
 
 
@@ -88,6 +89,7 @@ class Index extends Component
                 'feature_5' => $this->feature_5,
                 'feature_6' => $this->feature_6,
                 'feature_7' => $this->feature_7,
+                'is_popular' => (bool) $this->is_popular,
             ]);
 
             $this->dispatch('alert', ['type' => 'success',  'message' => $this->page . ' has been added successfully!']);
@@ -119,6 +121,7 @@ class Index extends Component
             $this->feature_5 = $package->feature_5;
             $this->feature_6 = $package->feature_6;
             $this->feature_7 = $package->feature_7;
+            $this->is_popular = (bool) $package->is_popular;
             $this->packageId = $package->id;
 
             $this->updateData = true;
@@ -149,6 +152,7 @@ class Index extends Component
             $this->feature_5 = $package->feature_5;
             $this->feature_6 = $package->feature_6;
             $this->feature_7 = $package->feature_7;
+            $this->is_popular = (bool) $package->is_popular;
 
             $this->addData = true;
         } catch (\Exception $ex) {
@@ -192,6 +196,7 @@ class Index extends Component
                 'feature_5' => $this->feature_5,
                 'feature_6' => $this->feature_6,
                 'feature_7' => $this->feature_7,
+                'is_popular' => (bool) $this->is_popular,
             ]);
 
             $this->dispatch('alert', ['type' => 'success',  'message' => $this->page . ' has been updated successfully!']);

@@ -14,10 +14,13 @@ class Package extends Model
      *
      * @var array<int, string>
      */
+    protected $casts = ['is_popular' => 'boolean'];
+
     protected $fillable = [
         'name',
         'bandwidth',
         'price',
+        'is_popular',
         'feature_1',
         'feature_2',
         'feature_3',

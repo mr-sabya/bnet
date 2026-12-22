@@ -437,7 +437,7 @@ document.addEventListener('livewire:navigated', (event) => {
 
 		// nice select
 		$(document).ready(function () {
-			$('select').niceSelect();
+			$('select:not(.no-nice)').niceSelect(); // .no-nice = native select (Livewire-managed options)
 		});
 
 		/*=============================================
